@@ -1,0 +1,61 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+A patient after a first acute cardiovascular admission appears in claims only when a covered service is used and coded (@fig-framework). Claims therefore reflect four things: the severity and type of the first admission, patient visits to primary care and hospital outpatient care, later admissions, and death recorded in the membership file or in hospital. Claims do not record treatment delivered during visits, risk-factor control or reasons for visits. The hypotheses below state the patterns expected in claims if the care pathway in @sec-intro plausibly describes care, and each hypothesis names where the pattern would appear. The authors had seen earlier results from the same data before writing the hypotheses. The paper tests each hypothesis by describing the sample.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: the care pathway of a patient after a first acute cardiovascular admission in JKN, what claims record at each step and what lies outside claims.** The diagram is conceptual and no arrow was estimated. The hypotheses H1 to H7 above each step are stated in @tbl-hypotheses, and the simulation of H8 uses the visits and the transitions of the second and fourth steps. Source: framework developed for this paper from the literature cited in @sec-intro."
+#| fig-width: 9
+#| fig-height: 5
+f_framework()
+```
+
+**Deaths are concentrated early (H1).** Deaths are expected during and soon after the first admission. The survival curve should therefore fall most steeply in the first year. Death in hospital at the first admission should account for a visible share of all deaths. After the first year, patients with a first stroke in a population register still died at about twice the rate of the general population [@hardie2003].
+
+**Survival differs by type of event (H2).** Patients with heart failure are expected to have the lowest long-term survival and patients with myocardial infarction the highest, because patients with heart failure in South-East Asia present with more severe features [@lam2015]. Survival after a first stroke is expected to fall between survival after heart failure and survival after myocardial infarction. Survival should also fall with age and with the severity group of the casemix classification.
+
+**Follow-up is sparse (H3).** Many patients are expected to have few visits in the first year because the use of secondary prevention is low in middle-income countries [@yusuf2011]. Visit counts should stay low in later years, and patients with many visits should be a minority.
+
+**More visits go with lower mortality, and the tier of the same year overstates the association (H4).** Patients with more visits in the first year are expected to die less often afterwards [@ho2006; @chowdhury2013]. Patients who die early in a year have little time to visit, so the tier of the same year as the outcome is expected to give a stronger association than a tier fixed before follow-up starts [@suissa2008; @dafni2011]. Part of the association is also expected to reflect healthy behaviour of the patients who attend [@simpson2006; @shrank2011], and claims cannot separate the two.
+
+**Membership segment and island go with survival (H5).** Services and outcomes after ischaemic heart disease and stroke differ across the membership segments of JKN [@darmawan2025]. After adjustment for age, sex, type of event and severity, survival is expected to differ by segment and by island. The direction of the differences cannot be predicted from claims alone.
+
+**Visits go with lower readmission (H6).** Among patients admitted for heart failure, early outpatient follow-up after discharge went with a lower risk of readmission [@hernandez2010]. Patients with more visits in the first year are therefore expected to return to hospital less often. An opposite direction is also possible, because a hospital outpatient visit can arrange an admission, and claims cannot tell the two apart.
+
+**Readmission is common and varies by type of event (H7).** A large share of patients is expected to return to hospital with a cardiovascular diagnosis, with the highest share after heart failure and myocardial infarction [@dharmarajan2013]. The share should rise with time since discharge.
+
+**A simulation built on the observed transitions projects fewer deaths with more visits by construction (H8).** The simulation applies the annual probabilities of death observed in each tier of visits to simulated patients. A scenario with more patients in the higher tiers therefore projects fewer deaths, and the size of the difference follows from the inputs and from the assumption that the association is causal [@krijkamp2018].
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, expected patterns in claims, and where each would appear in the data available now and in data not yet available"
+tab(data.frame(
+  Hypothesis = c("H1. Deaths are concentrated early", "H2. Survival differs by type of event", "H3. Follow-up is sparse",
+                 "H4. More visits go with lower mortality, and the tier of the same year overstates the association",
+                 "H5. Membership segment and island go with survival", "H6. Visits go with lower readmission",
+                 "H7. Readmission is common and varies by type of event", "H8. A simulation built on the observed transitions projects fewer deaths with more visits by construction"),
+  `Expected pattern in claims` = c(
+    "The steepest fall of the survival curve in the first year; a visible share of all deaths in hospital at the first admission",
+    "The lowest survival after heart failure and the highest after myocardial infarction; survival falls with age and severity",
+    "Most patients with fewer than four visits in the first year; the number of visits low in later years",
+    "Lower mortality in the higher tiers of the first year; a stronger association when the tier is the one of the same year",
+    "Differences in survival by segment and island after adjustment, with a direction not predicted",
+    "Lower readmission in the higher tiers of the first year, or the opposite if visits arrange admissions",
+    "A large share readmitted within five years, highest after heart failure and myocardial infarction",
+    "Fewer simulated deaths in the scenarios with more visits, with a size that follows from the inputs"),
+  `Where it appears in the data available now` = c(
+    "@sec-rq2 (Kaplan-Meier, deaths in hospital)", "@sec-rq1 (severity), @sec-rq2 (survival by event, hazard ratios)", "@sec-rq3 (visits, tiers)",
+    "@sec-rq4 (landmark survival, hazard ratios)", "@sec-rq2 (hazard ratios)", "@sec-rq5 (hazard ratios)", "@sec-rq5 (cumulative incidence)", "@sec-rq6 (simulation)"),
+  `Data not yet available that would show it` = c(
+    "Cause of death; deaths outside the membership file",
+    "Ejection fraction, stroke subtype and troponin results to define the event",
+    "Visits to private providers outside JKN; medicines dispensed",
+    "Medicines dispensed and refilled; blood pressure, cholesterol and glucose",
+    "Household wealth; distance to the nearest hospital with a cardiology service",
+    "Reason for each visit and for each admission",
+    "Cause of each readmission beyond the primary diagnosis; planned and unplanned admissions",
+    "A trial or a quasi-experiment of an intervention that raises follow-up"),
+  check.names = FALSE))
+```
+
+*Note.* H1 to H7 follow the care pathway in @fig-framework. The framework was developed for the paper from the sources cited in the text. *Source:* this study.

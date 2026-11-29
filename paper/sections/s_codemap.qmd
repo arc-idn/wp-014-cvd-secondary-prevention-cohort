@@ -1,0 +1,36 @@
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+# Every script of the paper, what it does, what it reads and what it writes.
+tab(data.frame(
+  File = c("cvd_cohort_analysis.qmd, sections/p01 to p11", "R/00_extract.R", "R/01_clean.R", "R/02_tables.R", "R/04_setup.R", "R/05_load.R", "R/06_house.R",
+           "R/07_text_helpers.R", "R/08_numbers.R", "R/09_figures.R", "R/10_tables.R", "R/11_workbook.R", "R/shared_helpers_cvd.R",
+           "R/arc_style.R, R/arc_report_quarto.css, R/_arc/arc-report.scss, R/mobile_toc.html, R/apa.csl", "_quarto.yml, R/inline_css.R", "references.bib", "data/exhibit_map.csv"),
+  `What it does` = c(
+    "The paper: runs the steps below in order, draws its exhibits and writes its text",
+    "Reads the three claims files of the sample once and writes the five extracts of the cohort; the case definition, the death code and the severity map are decided here",
+    "Builds the cohort from the five extracts: joins death and enrolment, readmissions and visits, and derives survival time, event flags, tier of the first year and the landmark cohort",
+    "Every estimate and table of the paper as one list: Kaplan-Meier, landmark, Cox models, readmission, tiers, transitions and the simulation; writes the four workbooks of the tables",
+    "Checks the packages, sets the options, the ARC style, the constants and the paths of the five extracts",
+    "Runs 00_extract.R only when the extracts are missing, then 01_clean.R and 02_tables.R",
+    "Centre palette, chart theme, labels, and the helper that writes the numbers behind every exhibit",
+    "Number register, helper of the text tables, run information",
+    "Registers every number quoted in the text, with the external figures and their sources",
+    "Every figure of the paper, with a copy of each in the outputs folder",
+    "Every table of the paper, built from the list of estimates",
+    "Companion workbook of the numbers behind the exhibits",
+    "ICD groups, palettes, chart theme, file locations and helpers of the cohort",
+    "Page style, contents panel, phone layout and reference style",
+    "Quarto project: options of the page, and the step that inlines the theme stylesheets after rendering",
+    "The sources cited in the text, each checked against PubMed or the publisher record",
+    "Where each exhibit of the earlier edition is now"),
+  Reads = c("The files below", "The three claims files of the Dataverse through ARC_DATAVERSE, read only (needs about 30 GB of memory)", "data/_cohort_*.rds", "Objects of 01_clean.R",
+            "Nothing", "data/*.rds, R/01, R/02", "R/arc_style.R", "Nothing", "The list of estimates", "The list of estimates", "The list of estimates", "The list XL of the exhibits",
+            "Nothing", "Nothing", "Nothing", "Nothing", "Nothing"),
+  Writes = c("cvd_cohort_analysis.html", "data/_cohort_*.rds", "Nothing", "outputs/TableC1 to TableC4 (xlsx)", "outputs/ (empty folders)", "Nothing", "outputs/tables/*.csv (through addXL)",
+             "outputs/\\_numbers.csv", "outputs/\\_numbers.csv at the end of the render", "outputs/figures/*.svg and *.png", "outputs/tables/*.csv", "outputs/cvd\\_cohort\\_companion\\_tables.xlsx",
+             "Nothing", "Nothing", "The inlined html", "Nothing", "Nothing"),
+  check.names = FALSE))
+```
+
+*Note.* All paths are relative to the analysis folder. The render needs no database and no password, because the five extracts of the cohort are read from the data folder, and a full render takes about one minute. The extracts hold one row for each patient or visit with the member number, and the paper shows only counts and shares. No step of the render writes to the Dataverse or to a database. *Source:* this study.

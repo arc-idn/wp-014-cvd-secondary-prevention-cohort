@@ -1,0 +1,123 @@
+# Appendix {.unnumbered}
+
+## A.1 Corrections of this edition {.unnumbered #sec-app-corrections}
+
+The four workbooks of the earlier edition have unchanged numbers, and six statements are restated. @tbl-corrections gives each statement in the earlier edition and this edition.
+
+```{r}
+#| label: tbl-corrections
+#| tbl-cap: "Statements that changed in this edition against the earlier edition"
+tab(data.frame(
+  Item = c("Table of the derivation of the cohort", "Readmissions in the simulation", "Scenario of the simulation", "Cost of the adherent state in the simulation",
+           "Gradient of the hazard ratio of death with the number of visits", "Labels of the tiers and age groups"),
+  `Earlier edition` = c(
+    "Five rows with the labels of steps in the selection of claims, the first four with the same count of 41,636 patients",
+    "Deaths averted and readmissions averted of -1,596 for the scenario of 20 per cent",
+    "A 20 per cent absolute increase in adherence",
+    "Mean annual outpatient cost of adherent patients",
+    "A dose-response gradient of the hazard ratio in the model with the tier of each year, read as the main result",
+    "An en dash in 4-7, 8-12 and in the age groups"),
+  `This edition` = c(
+    "Three rows (cohort, found in the membership file, with a later visit or admission), because the extracts hold only the first admission of each patient and the earlier steps of the selection cannot be counted from the extracts",
+    paste0("The readmissions rise by ", N$sim_20_rise$text, " in the scenario of 20 points, because more simulated patients stay alive"),
+    "An increase of 20 percentage points in the initial share of the adherent state, with the probabilities of staying in each state changed in proportion",
+    "The mean claim of the first admission of adherent survivors, charged for each year in the adherent state as a stand-in for outpatient cost",
+    "The gradient belongs to the design of the tier of the same year; the model with the tier fixed shows none, and the paper reads that model as the main estimate",
+    "A hyphen, with the same groups"),
+  check.names = FALSE))
+```
+
+*Note.* The second to sixth rows change the wording of the text and not a number of the workbooks. *Source:* this study.
+
+## A.2 Where the exhibits of the earlier edition went {.unnumbered #sec-app-map}
+
+Every exhibit of the earlier edition appears in this edition, and @tbl-exhibit-map gives the place of each exhibit. The numbers behind each exhibit are in the outputs folder and the companion workbook.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and where each is in this edition"
+em <- read.csv("data/exhibit_map.csv", stringsAsFactors = FALSE)
+ref <- function(x) vapply(strsplit(x, " and ", fixed = TRUE), function(p) paste(ifelse(grepl("^(fig|tbl|sec)-", p), paste0("@", p), p), collapse = " and "), "")
+tab(data.frame(`Exhibit of the earlier edition` = em$title, `This edition` = ref(em$edition4_label), check.names = FALSE))
+```
+
+*Note.* The framework figure and the tables of research questions, hypotheses, sources, measures, assumptions, results by hypothesis, data required, corrections, code map and revision history are new in this edition. *Source:* this study.
+
+## A.3 Detailed tables {.unnumbered #sec-app-tables}
+
+```{r}
+#| label: tbl-cox-fixed
+#| tbl-cap: "Hazard ratios of death after one year with the tier of visits of the first year fixed, with the 95% confidence interval and the p-value"
+tab(T_COX_FIXED)
+```
+
+*Note.* Reference: male, acute myocardial infarction, subsidised by the national budget (PBI-APBN), mild severity group, Jawa, fewer than four visits. The model includes `r N$cox_fixed_n$text` patients alive at one year. The hazard ratio for age is per year of age. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-cox-tv
+#| tbl-cap: "Hazard ratios of death after one year with the tier of visits of each follow-up year, with the 95% confidence interval and the p-value"
+tab(T_COX_TV)
+```
+
+*Note.* Reference and adjustment match the model with the tier fixed. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-zph
+#| tbl-cap: "Test of proportional hazards for the two models of death, chi-square, degrees of freedom and p-value"
+tab(T_ZPH)
+```
+
+*Note.* Scaled Schoenfeld residuals; a small p-value means that the hazard ratio of the term changes over follow-up. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-cox-readm
+#| tbl-cap: "Hazard ratios of the first readmission after one year with the tier of visits of the first year, with the 95% confidence interval and the p-value"
+tab(T_COX_READM)
+```
+
+*Note.* Reference and adjustment match the models of death, excluding the island. The model includes `r N$cox_readm_n$text` patients alive at one year. Patients readmitted in the first year add no follow-up. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-tp
+#| tbl-cap: "Annual probability of death and of readmission by tier of visits in the person-years of the patients who survived the first admission"
+tab(T_TP)
+```
+
+*Note.* The analysis includes all follow-up person-years, so years without a visit count in the lowest tier. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-trans-n
+#| tbl-cap: "Change of tier of visits from one follow-up year to the next, number of patient-years and per cent of the tier of the current year"
+tab(T_TRANS)
+```
+
+*Note.* Included patients had at least one visit in both consecutive years. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+## A.4 Code map {.unnumbered #sec-app-code}
+
+`r run_info()`
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {.unnumbered #sec-app-revisions}
+
+```{r}
+#| label: tbl-revisions
+#| tbl-cap: "Revision history"
+tab(data.frame(
+  Edition = as.character(1:6),
+  Date = c("5 September 2026", "8 September 2026", "15 October 2026", "19 November 2026", "24 November 2026", "26 November 2026"),
+  Changes = c(
+    "First edition.",
+    "Reproducible edition: the report was rendered from the deposited analysis bundle, so the code that made each number is shown with it; estimates unchanged from the first edition.",
+    "Cleaning and analysis re-run from the data in the project folder; layout in Quarto with a question for each section; the tables of the cohort, the models and the simulation unchanged.",
+    paste("Rewritten as a paper organised by six research questions: Introduction, Conceptual framework and hypotheses, Data, Methods, Results, Discussion, Data still required and Answers to the research questions, with an abstract, a list of checked sources, a code map and this history; ARC page style in the palette of the non-communicable diseases; no code is shown on the page. English only.",
+          "Corrections, earlier statement to new statement in @tbl-corrections; the four workbooks of the tables are equal in every number to those of the earlier edition.",
+          "Every number in the text comes from the number register; every exhibit of the earlier edition is kept (Appendix A.2). Figures carry no title of their own, and the caption holds title, unit, limit and source. The sources of the literature were checked against PubMed or the publisher record.",
+          "English wording revised for the reader in a language pass with Codex Luna, and every change was read against the earlier text."),
+    "Reader language: builder terms and references to builder appendices removed from the reader's text; no number changed.",
+    "English wording revised throughout under the ARC Editorial Standard (substantive prose edit). Numbers, exhibits and pages unchanged."),
+  check.names = FALSE))
+```
+
+*Source:* this study.

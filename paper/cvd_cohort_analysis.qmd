@@ -1,0 +1,102 @@
+---
+title: "Survival After a First Acute Cardiovascular Admission, 2015-2024"
+subtitle: "Survival, visits in the first year, readmission and a ten-year simulation, in the BPJS Kesehatan sample of national health insurance claims"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Survival After a First Acute Cardiovascular Admission | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Cardiovascular secondary-prevention cohort in the National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open NCD-E-01.Rproj (in the parent folder) in RStudio.
+  2. Open this file, analysis/cvd_cohort_analysis.qmd, and press Render (or run quarto render cvd_cohort_analysis.qmd in the analysis folder).
+     Output: analysis/cvd_cohort_analysis.html. The numbers behind every exhibit go to analysis/outputs/tables/, one workbook of them to
+     analysis/outputs/cvd_cohort_companion_tables.xlsx, the four workbooks of the earlier editions to analysis/outputs/TableC1 to TableC4,
+     the figures to analysis/outputs/figures/, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render takes about one minute and needs no database and no password.
+  3. To rebuild the five cohort extracts from the raw claims, delete them in data/ (or set ARC_REBUILD=1) and render: R/00_extract.R then reads the
+     three BPJS files through the variable ARC_DATAVERSE (read only; about 30 GB of memory and five minutes).
+
+FLOW
+  data/_cohort_*.rds                 five extracts of the cohort, made once from the raw claims by R/00_extract.R (one row for each patient or visit)
+  R/01_clean.R                       cohort assembly: death, follow-up, readmission, tier of visits, landmark cohort
+  R/02_tables.R                      every estimate and table of the paper (Kaplan-Meier, Cox models, readmission, tiers, simulation)
+  R/04_setup.R to R/11_workbook.R    setup, load, house look, number register, figures, tables, workbook
+  sections/*.qmd                     the chapters of the paper
+  references.bib, R/apa.csl          the sources and their style
+  outputs/                           everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads data/_cohort_*.rds; writes nothing outside outputs/.
+stopifnot(file.exists("cvd_cohort_analysis.qmd"))
+source(file.path("R", "04_setup.R"))          # step 4: packages, options, ARC style, constants
+source(file.path("R", "05_load.R"))           # step 5: cohort, estimates and tables (list A)
+source(file.path("R", "06_house.R"))          # step 6: centre palette, chart theme, labels, helper of the exhibits
+source(file.path("R", "07_text_helpers.R"))   # step 7: number register, table helper, run information
+source(file.path("R", "09_figures.R"))        # step 9: figures
+source(file.path("R", "10_tables.R"))         # step 10: tables
+source(file.path("R", "11_workbook.R"))       # step 11: companion workbook
+source(file.path("R", "08_numbers.R"))        # step 8: every number quoted in the text, registered once
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 6, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Cardiovascular disease is the leading cause of death worldwide, and ischaemic heart disease and stroke account for most of the burden [@roth2020]. Secondary prevention after a first acute admission depends on follow-up after discharge. Little is known from JKN claims about how long patients survive after a first acute cardiovascular admission, how often patients are seen again, or whether visits in the first year go with later survival. The study asked six research questions and used claims from the national insurance scheme *Jaminan Kesehatan Nasional* (JKN) to follow patients after a first acute cardiovascular admission.
+
+**Methods.** The study used hospital claims, the membership file and primary-care claims for 2015 to 2024 from the regular 1% household sample of the BPJS Kesehatan Sample Data. The cohort holds `r N$n_cohort$text` patients whose first inpatient admission had a primary diagnosis of acute myocardial infarction, acute stroke or heart failure. Follow-up ran from discharge to death or the end of 2024. The analysis estimated Kaplan-Meier survival, counted visits in the first year and used a landmark at one year to compare first-year visits with later survival. The analysis also estimated Cox hazard ratios of death and readmission with the tier of visits fixed and with the tier of each year, and projected outcomes over ten years in a microsimulation. The descriptive, unweighted analysis tested eight hypotheses by describing the sample.
+
+**Findings.** Of the patients, `r N$s1$text` were alive one year after discharge and `r N$s5$text` five years after discharge. Of the deaths, `r N$p_inhosp_deaths$text` occurred in hospital at the first admission. Five-year survival was `r N$s5_mi$text` after myocardial infarction, `r N$s5_stroke$text` after stroke and `r N$s5_hf$text` after heart failure. In the first year after discharge, `r N$p_tier1$text` of the patients had fewer than four visits and `r N$p_yr1_zero$text` had none. Among patients alive at one year, hazard ratios of death were `r N$hrf_47$text` for 4 to 7 visits, `r N$hrf_812$text` for 8 to 12 visits and `r N$hrf_12$text` for more than 12 visits, against fewer than four visits. With the tier of the same year, the hazard ratios were `r N$hrt_47p$text` for 4 to 7 visits, `r N$hrt_812p$text` for 8 to 12 visits and `r N$hrt_12p$text` for more than 12 visits. The cumulative incidence of a readmission with a cardiovascular diagnosis at five years was `r N$ri5_mi$text` after myocardial infarction, `r N$ri5_hf$text` after heart failure and `r N$ri5_stroke$text` after stroke. The hazard ratio of readmission was `r N$hrr_47$text` for 4 to 7 visits. The simulation projected `r N$sim_base_surv$text` of patients alive at ten years in the base case and `r N$sim_20_surv$text` when 20 percentage points more patients reached eight or more visits a year.
+
+**Interpretation.** **JKN claims show low survival after a first acute cardiovascular admission and sparse follow-up, but claims cannot show whether visits protect patients or healthier patients attend more.** The tier of visits counts contacts, not treatment. The tier of the same year builds part of the association into the design. The simulation carries the association forward as if the association were causal. Records of medicines dispensed, blood pressure, cholesterol and glucose results, cause of death and exact date of death would allow researchers to monitor continued treatment and test whether better follow-up changes survival.
+
+**Keywords:** acute myocardial infarction; stroke; heart failure; secondary prevention; survival; readmission; national health insurance; claims data; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook of the exhibits
+# (outputs/cvd_cohort_companion_tables.xlsx).
+write_numbers()
+write_workbook()
+```

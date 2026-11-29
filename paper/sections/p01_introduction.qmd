@@ -1,0 +1,52 @@
+# Introduction {#sec-intro}
+
+## Cardiovascular disease and the first acute admission {#sec-intro-burden}
+
+Cardiovascular disease is the leading cause of death worldwide, with most of the burden from ischaemic heart disease and stroke. In 2019, cardiovascular disease caused `r N$gbd_cvd$text` deaths, including `r N$gbd_ihd$text` from ischaemic heart disease and `r N$gbd_stroke$text` from stroke [@roth2020]. In Indonesia, ischaemic heart disease, cerebrovascular disease and diabetes were the three leading causes of lost healthy life in 2016 [@mboi2018]. Many patients face prolonged risk after a first hospital admission for a heart attack, stroke or heart failure.
+
+The course after the first admission differs for heart failure, stroke and myocardial infarction. Patients with a first stroke in Perth's population register died at an average annual rate of `r N$hardie_cf$text` between the first and tenth year, `r N$hardie_ratio$text` times the general population's rate for the same age and sex. After ten years, `r N$hardie_dead$text` had died [@hardie2003]. Patients with heart failure in South-East Asia are admitted at a younger age than patients in the United States and have more severe features and a higher death rate in hospital [@lam2015]. Among Medicare beneficiaries, `r N$dharm_hf$text` of the patients admitted for heart failure and `r N$dharm_mi$text` of the patients admitted for acute myocardial infarction were readmitted within 30 days [@dharmarajan2013].
+
+## The national insurance scheme and the claims recorded {#sec-intro-jkn}
+
+The national insurance scheme, *Jaminan Kesehatan Nasional* (JKN), pays for hospital care and primary-care facility capitation as Indonesia's route to universal health coverage [@agustina2019]. BPJS Kesehatan administers JKN and releases claims from a sample of members for research [@fatimah2025]. The claims record each hospital admission and primary-care visit, with diagnosis, length of stay and amount paid for each admission. The membership file records a member's death. The records therefore allow researchers to trace one patient's claims from the first admission to the last visit or death.
+
+The claims record contact with services that file a claim but give no details about what happens during the contact. The sample contains no records of medicines dispensed, measurements of blood pressure, cholesterol or blood glucose, or results of examinations of the heart or brain. Patients who never reach a facility that files a claim, and patients who use services outside JKN, are absent. The paper therefore describes survival and service use among patients served by JKN. The paper does not describe the quality of secondary prevention or the burden of cardiovascular disease in the community.
+
+## Secondary prevention, follow-up and the visits that claims can count {#sec-intro-care}
+
+Secondary prevention means continued use of medicines and control of risk factors after a first event. Guidelines for acute coronary syndromes, stroke and heart failure each cover long-term treatment and follow-up after discharge [@byrne2023; @kleindorfer2021; @heidenreich2022]. The use of secondary prevention is low in many countries. A community survey in 17 countries found low use among adults with a history of coronary heart disease or stroke. Only `r N$yusuf_apl$text` took antiplatelet drugs, `r N$yusuf_bb$text` took beta blockers, `r N$yusuf_ace$text` took angiotensin-converting-enzyme inhibitors or angiotensin-receptor blockers and `r N$yusuf_stat$text` took statins [@yusuf2011]. Use was lowest in low-income countries.
+
+Adherence to medicines is associated with survival, but the association is difficult to interpret as an effect. After myocardial infarction, patients who stopped all three medicines (aspirin, a beta blocker and a statin) within one month had a hazard ratio for death of `r N$ho_hr$text` in the following year [@ho2006]. A meta-analysis found a relative risk of death of `r N$chow_stat$text` for good versus poor adherence to statins [@chowdhury2013]. Good adherence to a placebo was also associated with lower mortality (odds ratio `r N$simpson_or$text`), and the association shows differences between adherent patients and other patients beyond adherence [@simpson2006]. Early outpatient follow-up after discharge for heart failure went with a lower risk of readmission across hospitals [@hernandez2010].
+
+Visits in claims are a weak indicator of adherence. A visit shows that a patient reached a facility but does not show whether a medicine was prescribed, bought or taken. The paper therefore uses the number of outpatient visits in a year to measure follow-up, not adherence to medicines. Visits in the first year after discharge are the cleanest measure because later-year visit counts depend on patient survival.
+
+## Research questions {#sec-rq}
+
+The paper asks six research questions (@tbl-rq). The first describes the patients and the index admission. The second estimates survival after the first admission, overall and by type of event. The third describes how often patients return for visits. The fourth examines whether first-year visits go with later survival. The fifth describes readmission to hospital with a cardiovascular diagnosis. The sixth presents ten-year simulation projections for an improvement in the observed pattern of visits. @sec-framework explains what each question should show in claims and why.
+
+```{r}
+#| label: tbl-rq
+#| tbl-cap: "Research questions and the evidence used for each"
+rq <- data.frame(
+  RQ = paste0("RQ", 1:6),
+  `Research question` = c(
+    "Who are the patients with a first acute cardiovascular admission in JKN, and how severe is the admission?",
+    "How long do the patients survive after the first admission, and how does survival differ by type of event, age, sex, membership segment and island?",
+    "How often are the patients seen again in primary care and in hospital outpatient care, and how does the number of visits change over the years?",
+    "Does the number of visits in the first year go with later survival, once the patients who die early are set aside?",
+    "How soon and how often do the patients return to hospital with a cardiovascular diagnosis, and does the number of visits go with readmission?",
+    "What would a ten-year simulation project if the pattern of visits improved, and what does the projection depend on?"),
+  `Evidence in Chapter 5` = c(
+    "@sec-rq1: derivation of the cohort, characteristics, severity",
+    "@sec-rq2: Kaplan-Meier survival, hazard ratios of the background factors",
+    "@sec-rq3: visits by year and source, tiers of visits, change of tier between years",
+    "@sec-rq4: survival by tier of the first year, hazard ratios with the tier fixed and with the tier of each year",
+    "@sec-rq5: cumulative incidence of the first readmission, hazard ratios",
+    "@sec-rq6: inputs of the simulation, survival and deaths by scenario"),
+  check.names = FALSE)
+tab(rq)
+```
+
+*Note.* The first acute cardiovascular admission is the first hospital admission in the sample with a primary diagnosis of acute myocardial infarction, acute stroke or heart failure. *Source:* this study.
+
+All figures are counts and shares of the sample of patients. The paper neither weights the sample to national totals nor describes the incidence of cardiovascular disease in Indonesia.

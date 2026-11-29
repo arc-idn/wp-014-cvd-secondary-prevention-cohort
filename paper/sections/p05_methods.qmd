@@ -1,0 +1,59 @@
+# Methods {#sec-methods}
+
+## Time scale and outcomes {#sec-methods-outcomes}
+
+For each patient, follow-up starts at discharge from the first admission. The outcomes are death from any cause and the first hospital admission with a cardiovascular primary diagnosis. Death in hospital at the first admission counts as death at time zero. A death at the first readmission is counted on that admission date. For a death recorded only in the membership file, the analysis uses 1 July of the death year. A patient alive at the end of the data, or leaving the sample, is censored on 31 December 2024 or the last day of the last year of enrolment.
+
+## Survival {#sec-methods-km}
+
+Survival is estimated overall and by type of event with the Kaplan-Meier method [@kaplan1958] and reported at one, three and five years with a 95% confidence interval. The analysis describes the survival curves for the three types of event without testing the curves. Follow-up is short for patients discharged in the last years, so survival at five years rests on patients discharged in 2015 to 2019.
+
+## The one-year landmark and the tier of visits {#sec-methods-landmark}
+
+The analysis of visits and survival uses a landmark at one year after discharge. A patient who dies early has little time to visit, so first-year visit counts would classify early deaths as having the fewest visits and exaggerate the association. The landmark cohort therefore includes patients who survived the first admission and were alive at one year. Visit counts in the first follow-up year define the tier of visits, and time starts again at one year [@dafni2011; @suissa2008]. The tiers are fewer than 4 visits, 4 to 7, 8 to 12 and more than 12. Kaplan-Meier curves and a log-rank test show survival by tier.
+
+## Hazard ratios {#sec-methods-cox}
+
+Cox proportional-hazards models estimate the hazard ratio of death [@cox1972]. The first model uses the landmark cohort with the tier of the first year fixed. The second model uses an annual person-period data set [@zhang2018]. After the landmark, each patient contributes one row per follow-up year with the year's tier of visits. Both models adjust for age at discharge, sex, type of event, membership segment, severity group and island. The reference group comprises male patients with acute myocardial infarction, subsidised by the national budget, with a mild admission, in Jawa and with fewer than four visits. The analysis tests proportional hazards with scaled Schoenfeld residuals. A hazard ratio below one means a lower hazard of death than in the reference group. The ratio is an association, never an effect.
+
+Using the tier of the same year as the outcome gives a weaker design. By construction, a patient who dies in a year has few visits that year, so the second model's hazard ratio is expected to be lower than the first model's hazard ratio. The second model is therefore read as an upper bound of the association (@sec-framework). The first model gives the main estimate, with the tier fixed before follow-up starts.
+
+## Readmission {#sec-methods-readm}
+
+Among patients surviving the first admission, the cumulative incidence of the first readmission with a cardiovascular primary diagnosis is estimated by type of event as one minus the Kaplan-Meier estimate. The cumulative incidence is evaluated at one, three and five years. The estimate treats death as censoring, so the estimate is higher than the incidence with death as a competing event [@austin2016]. A Cox model in the landmark cohort estimates the hazard ratio of the first readmission after one year. A patient readmitted in the first year enters the model at time zero and contributes no follow-up, so the model compares patients with no readmission in the first year.
+
+## Tiers of visits over the years {#sec-methods-tiers}
+
+The analysis counts visits by source in each follow-up year, separating primary care from hospital outpatient care. Each year's tier distribution covers only patients who survived the first admission and had at least one visit during the year. The analysis shows year-to-year tier changes for patients with at least one visit in both years. The simulation uses a wider base and assigns a year without any visit to the lowest tier.
+
+## Simulation {#sec-methods-sim}
+
+A discrete-time microsimulation follows `r N$n_sim$text` simulated patients for ten yearly cycles in two states, the adherent state (8 or more visits a year) and the non-adherent state (fewer than 8). Inputs are estimated from observed person-years among patients surviving the first admission. Inputs are annual probabilities of death and readmission in each state, the probability of staying in a state from one year to the next, and the initial share in the adherent state. The initial share equals the share of the landmark cohort with 8 or more visits in the first year (`r N$init_adh$text`). Each scenario adds the stated increase to the initial share, multiplies the probability of staying adherent by one plus the increase and multiplies the probability of staying non-adherent by one minus the increase. Scenarios are the base case and increases of 10, 20 and 50 percentage points. Each scenario runs `r N$n_iter$text` times with seed 2026, and the interval spans the 2.5th to the 97.5th percentile of runs. For each year in the adherent state, the simulation adds a cost equal to the mean claim of the first admission among adherent survivors. The simulation also adds a cost for each readmission, set at the mean claim of a readmission, because the sample holds no annual cost of outpatient care.
+
+## Inference and assumptions {#sec-methods-assumptions}
+
+All estimates are unweighted and describe the sample. The analysis uses each model's standard errors for the 95% confidence intervals and leaves p-values unadjusted for the number of comparisons. The models treat patients as independent, although the sample draws whole households. @tbl-assumptions lists the assumptions for interpreting the results.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions of the analysis and the check or limit attached to each"
+tab(data.frame(
+  Assumption = c("The first admission in the sample is the first event of the patient",
+                 "A death recorded in the membership file falls on 1 July of the death year",
+                 "A patient who leaves the sample is censored without information about death",
+                 "Visits in claims measure follow-up",
+                 "Hazards are proportional over time",
+                 "Patients who die are censored for readmission in the same way as patients who stay alive",
+                 "The probabilities of the simulation do not change over the ten years"),
+  `Check or limit` = c(
+    "The sample has no earlier period; patients of 2015 and 2016 may have had an earlier event (@sec-cohort-def)",
+    "The error is at most half a year; the deaths dated before the discharge are counted at time zero (@sec-data-checks)",
+    "Deaths of patients who left the sample are not seen, so survival may be overstated",
+    "A visit shows contact and not treatment; primary-care visits are counted whatever the diagnosis (@sec-measures)",
+    "Tested with scaled Schoenfeld residuals; the test fails for several terms (@sec-rq4)",
+    "The cumulative incidence treats death as censoring and is therefore higher than the incidence with death as a competing event",
+    "The inputs are averages of nine follow-up years and the simulation assumes that the association of visits with death is causal"),
+  check.names = FALSE))
+```
+
+*Note.* *Source:* this study.

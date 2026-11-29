@@ -1,0 +1,27 @@
+# Data still required {#sec-data-required}
+
+Claims data answer the six research questions within the limits of what claims record. @tbl-data-required lists the data needed for questions the claims cannot answer.
+
+```{r}
+#| label: tbl-data-required
+#| tbl-cap: "Data still required"
+tab(data.frame(
+  Data = c("Medicines dispensed to each patient, linked to the member number", "Blood pressure, cholesterol and glucose results",
+           "Cause of death and a death register with the exact date", "Reason for each primary-care visit and each admission",
+           "Ejection fraction, stroke subtype and troponin results", "Visits to private providers outside JKN",
+           "Population counts by age and province", "A programme or trial that raises follow-up"),
+  `What the data would show` = c(
+    "Whether a patient continues the medicines after discharge, so that the count of visits can be replaced by the days covered by a medicine",
+    "Whether secondary prevention controls the risk factors, and for which patients",
+    "Deaths from cardiovascular causes against other causes, and survival free of the error of the mid-year date",
+    "Whether a visit is a follow-up visit or a visit for another illness, and whether an admission is planned",
+    "A clinical definition of the event, including the separation of a first event from a chronic condition",
+    "The follow-up that the claims of JKN do not record",
+    "Rates of admission by age group and by province, and the incidence of the first admission",
+    "Whether raising the number of visits changes survival and readmission, a question the association cannot answer"),
+  Status = c("Not in the claims sample", "Not in the claims sample", "Not in the claims sample; the membership file gives the year only",
+             "Not in the claims sample", "Not in the claims sample", "Outside JKN", "Public statistics; not yet linked", "Not available"),
+  check.names = FALSE))
+```
+
+*Note.* The cohort contains patients with a first acute cardiovascular admission, so counting all admissions requires a separate tally from the regular sample. *Source:* this study.

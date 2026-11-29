@@ -1,0 +1,167 @@
+# Results {#sec-results}
+
+## Who the patients are and how severe the first admission is (RQ1) {#sec-rq1}
+
+**The cohort includes `r N$n_cohort$text` patients, and three of every five were admitted with a stroke.** The first admission was for acute stroke in `r N$n_stroke$text` patients (`r N$p_stroke$text`), heart failure in `r N$n_hf$text` (`r N$p_hf$text`) and acute myocardial infarction in `r N$n_mi$text` (`r N$p_mi$text`) (@tbl-flow and @tbl-c1). Median age at discharge is `r N$age_med$text` years, and `r N$p_male$text` of the patients are men. The data record at least one later visit or admission for `r N$n_follow$text` patients (`r N$p_follow$text`).
+
+```{r}
+#| label: tbl-flow
+#| tbl-cap: "Derivation of the cohort and the patients with a later visit or admission"
+tab(T_FLOW)
+```
+
+*Note.* The extracts include only each patient's first admission, so the table omits counts for earlier selection steps from all hospital claims. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+**Patients with myocardial infarction are younger, more often men and more often in the severe group.** Median ages are `r N$age_mi$text` years for myocardial infarction, `r N$age_stroke$text` years for stroke and `r N$age_hf$text` years for heart failure. Men account for `r N$male_mi$text` of patients with myocardial infarction, `r N$male_stroke$text` with stroke and `r N$male_hf$text` with heart failure. The severe group includes `r N$sev_mi$text` of admissions for myocardial infarction, `r N$sev_stroke$text` for stroke and `r N$sev_hf$text` for heart failure. Wage earners (PPU) are the largest segment and account for `r N$seg_ppu$text` of patients. Of all patients, `r N$isl_jawa$text` live in Jawa.
+
+```{r}
+#| label: tbl-c1
+#| tbl-cap: "Characteristics of the patients at the first admission by type of event, number of patients with the share of the column in brackets"
+tab(T_C1)
+```
+
+*Note.* The table gives medians for age, length of stay and claim, with the first and third quartiles in brackets. For all patients, including patients who died, first-year visits count all primary-care visits plus hospital outpatient visits with a cardiovascular diagnosis in the first year after discharge. Readmitted means a later admission with a cardiovascular primary diagnosis. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+**The severity group follows the length of stay, the claim and the death in hospital.** Mean length of stay is `r N$los_mild$text` days in the mild group, `r N$los_mod$text` in the moderate group and `r N$los_sev$text` in the severe group. Mean claim is IDR `r N$cl_mild$text`, `r N$cl_mod$text` and `r N$cl_sev$text` million for the mild, moderate and severe groups, respectively (@tbl-severity). The share dying in hospital is `r N$ih_mild$text` in the mild group, `r N$ih_mod$text` in the moderate group and `r N$ih_sev$text` in the severe group, so the mild group's share is at least as high as the moderate group's.
+
+```{r}
+#| label: tbl-severity
+#| tbl-cap: "Length of stay, claim and death by severity group of the first admission"
+tab(T_SEV)
+```
+
+*Note.* Mean claim in million IDR. The severity group is the INA-CBG severity of the first admission. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+## Survival after the first admission (RQ2) {#sec-rq2}
+
+**Three of four patients are alive one year after discharge, and half are alive after five years.** Survival is `r N$s1$text` at one year (95% confidence interval `r N$s1ci$text`) and `r N$s5$text` at five years (`r N$s5ci$text`) (@fig-km). The data record `r N$n_deaths$text` deaths (`r N$p_deaths$text`) in the cohort over a median follow-up of `r N$med_fu$text` years (first to third quartile `r N$q_fu$text`). Of the deaths, `r N$n_inhosp$text` (`r N$p_inhosp_deaths$text`) occurred in hospital at the first admission, so the survival curve falls most steeply at time zero and in the first year, as expected (H1).
+
+```{r}
+#| label: fig-km
+#| fig-cap: "**Kaplan-Meier survival after the first acute cardiovascular admission, all causes of death, overall (A) and by type of event (B).** Unit: per cent alive. The dashed lines in panel A are the 95% confidence limits. Limit: deaths in the membership file are dated 1 July of the death year, and follow-up is cut at 31 December 2024. Source: BPJS Kesehatan, Sample Data, regular sample, 2015-2024."
+#| fig-width: 9
+#| fig-height: 4.6
+f_km()
+```
+
+**Patients with stroke have the lowest survival at one year, and patients with heart failure have the lowest survival at three and five years.** At five years, survival is `r N$s5_mi$text` after myocardial infarction, `r N$s5_stroke$text` after stroke and `r N$s5_hf$text` after heart failure (@tbl-surv). At one year, survival is `r N$s1_mi$text` after myocardial infarction, `r N$s1_stroke$text` after stroke and `r N$s1_hf$text` after heart failure, so the stroke and heart failure curves cross between one and three years. The five-year ranking matches the expected order (H2), with survival highest after myocardial infarction.
+
+```{r}
+#| label: tbl-surv
+#| tbl-cap: "Kaplan-Meier survival at one, three and five years by type of event, per cent alive with the 95% confidence interval"
+tab(T_SURV)
+```
+
+*Note.* Survival counts a death in hospital at the first admission as a death at time zero. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+**Among patients alive at one year, the hazard of death rises with age, severity and heart failure, and differs by membership segment.** The hazard ratio is `r N$hr_age$text` per year of age and `r N$hr_female$text` for women against men. Against myocardial infarction, hazard ratios are `r N$hr_stroke$text` for stroke and `r N$hr_hf$text` for heart failure. Against the mild group, hazard ratios are `r N$hr_mod$text` for the moderate group and `r N$hr_sev$text` for the severe group (@tbl-cox-fixed in the Appendix). The model adjusts for other covariates and the tier of visits. Against the segment subsidised by the national budget, the hazard ratio is `r N$hr_pbid$text` in the segment subsidised by local budgets, `r N$hr_pbpu$text` among self-paying members, `r N$hr_ppu$text` among wage earners and `r N$hr_bp$text` among other non-workers. The hazard ratio is `r N$hr_sum$text` in Sumatera against Jawa, and the intervals for the other islands include one. Differences by membership segment do not follow the subsidy order, and claims cannot explain the differences (H5).
+
+## How often the patients are seen again (RQ3) {#sec-rq3}
+
+**Most patients are seen rarely in the first year, and two of every five patients have no visit at all.** Among all `r N$n_cohort$text` patients, `r N$p_tier1$text` had fewer than four visits in the first year after discharge, `r N$p_tier2$text` had four to seven, `r N$p_tier3$text` had eight to twelve and `r N$p_tier4$text` had more than twelve (@tbl-c1). The data record no first-year visit for `r N$n_yr1_zero$text` patients (`r N$p_yr1_zero$text`), and the median is `r N$yr1_med$text` visit. Among the `r N$n_lm$text` patients alive at one year, `r N$lm_p1$text` had fewer than four visits, `r N$lm_p2$text` had four to seven, `r N$lm_p3$text` had eight to twelve and `r N$lm_p4$text` had more than twelve (H3).
+
+**Primary care carries nearly all the visits, and the mean number of primary-care visits per patient seen rises slowly over the years.** Primary care accounts for `r N$p_fktp_visits$text` of first-year visits. Among patients with at least one primary-care visit in the year, the mean is `r N$fktp_y1$text` visits in the first year and `r N$fktp_y8$text` in the eighth year. Among patients with at least one hospital outpatient visit in the year, the first-year mean is `r N$op_y1$text` visits (@fig-visits). The number of patients with a visit falls as follow-up progresses because later discharges have shorter follow-up and patients die.
+
+```{r}
+#| label: fig-visits
+#| fig-cap: "**Mean number of visits in each follow-up year by source (A) and share of patients in each tier of visits (B).** Unit: visits among the patients with at least one visit of that source in the year (A); per cent of the patients with at least one visit in the year (B). Limit: the bars of panel A are the means of two different groups of patients and are not the mean number of visits of all patients, and the lowest tier of panel B starts at one visit. Source: BPJS Kesehatan, Sample Data, regular sample, 2015-2024."
+#| fig-width: 9
+#| fig-height: 4.6
+f_visits()
+```
+
+**The tier of a patient changes from year to year, and the lowest tier and the highest tier are the most persistent.** Among patients with at least one visit in both years, `r N$tr_low_stay$text` of patients in the lowest tier remain in the lowest tier the next year. Of patients with more than twelve visits, `r N$tr_high_stay$text` stay in the highest tier (@fig-trans). Patients with 4 to 7 visits move to the lowest tier in `r N$tr_47_low$text` of the years; patients with 8 to 12 visits move to the lowest tier in `r N$tr_812_low$text` of the years.
+
+```{r}
+#| label: fig-trans
+#| fig-cap: "**Change of tier of visits from one follow-up year to the next.** Unit: per cent of the patients in the tier of the current year (row) who are in the tier of the next year (column). Limit: patients with at least one visit in both years, so the lowest tier starts at one visit. Source: BPJS Kesehatan, Sample Data, regular sample, 2015-2024."
+#| fig-width: 7
+#| fig-height: 4.8
+f_trans()
+```
+
+## Visits in the first year and survival afterwards (RQ4) {#sec-rq4}
+
+**Patients with four or more visits in the first year have a lower hazard of death afterwards, with a similar hazard ratio in each higher tier.** Among the `r N$n_lm$text` patients alive at one year, the survival curves differ across the four tiers (log-rank test, chi-square `r N$lr_chisq$text` with 3 degrees of freedom, p `r N$lr_p$text`) (@fig-landmark). With the tier of the first year fixed, the hazard ratio of death (95% confidence interval in brackets) is `r N$hrf_47$text` for 4 to 7 visits, `r N$hrf_812$text` for 8 to 12 visits and `r N$hrf_12$text` for more than 12 visits against fewer than four visits (@tbl-cox-compare). The hazard ratio does not fall with the number of visits above three, so the association has no gradient.
+
+```{r}
+#| label: fig-landmark
+#| fig-cap: "**Kaplan-Meier survival from one year after discharge by tier of visits in the first year.** Unit: per cent alive; time in years since the landmark at one year. Limit: only patients alive at one year; the tier is an association with later survival and not an effect of visits. Source: BPJS Kesehatan, Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 5
+f_landmark()
+```
+
+**The tier of the same year gives a much lower hazard ratio and a clear gradient, and the paper reads the result as an upper bound.** With the tier of each follow-up year, the hazard ratio is `r N$hrt_47$text` for 4 to 7 visits, `r N$hrt_812$text` for 8 to 12 visits and `r N$hrt_12$text` for more than 12 visits (@fig-forest). In the person-year data, the annual probability of death is `r N$tp_low$text` in the lowest tier and `r N$tp_high$text` in the highest tier (@tbl-tp in the Appendix). A patient who dies in a year has few visits in that year by construction, so the gradient is partly produced by the design and is stronger than the association of the first model (H4). Between models, the hazard ratios for sex and severity change little, while the hazard ratios for stroke and heart failure against myocardial infarction fall from `r N$hr_stroke$text` and `r N$hr_hf$text` to `r N$hrt_stroke$text` and `r N$hrt_hf$text` (@tbl-cox-compare).
+
+```{r}
+#| label: tbl-cox-compare
+#| tbl-cap: "Hazard ratios of death with the tier of the first year fixed and with the tier of each follow-up year, with the 95% confidence interval"
+tab(T_COMPARE)
+```
+
+*Note.* Reference: male, acute myocardial infarction, mild severity group, fewer than four visits. Both models adjust for age, sex, type of event, membership segment, severity group and island. With the tier of each follow-up year, the model uses `r N$tv_rows$text` person-years from `r N$tv_pat$text` patients with `r N$tv_events$text` deaths. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: fig-forest
+#| fig-cap: "**Hazard ratios of death after one year in the model with the tier of visits of each follow-up year.** Unit: hazard ratio on a logarithmic axis with the 95% confidence interval; the reference is male, acute myocardial infarction, subsidised by the national budget, mild severity group, Jawa and fewer than four visits. Limit: the tiers of visits are measured in the year of the outcome. Source: BPJS Kesehatan, Sample Data, regular sample, 2015-2024."
+#| fig-width: 9
+#| fig-height: 5.6
+f_forest()
+```
+
+**The proportional-hazards assumption does not hold for several terms, so the hazard ratios are averages over follow-up.** The global test is significant in both models (p `r N$zph_f_global$text` and p `r N$zph_t_global$text`), and type of event and membership segment fail the test in both (@tbl-zph in the Appendix). For the tier of visits, the test gives p `r N$zph_f_tier$text` in the first model and p `r N$zph_t_tier$text` in the second.
+
+## Readmission with a cardiovascular diagnosis (RQ5) {#sec-rq5}
+
+**Readmission is common after myocardial infarction and heart failure, and less common after stroke.** Of the `r N$n_surv_idx$text` patients who survived the first admission, `r N$n_readm_surv$text` (`r N$p_readm_surv$text`) had a readmission with a cardiovascular primary diagnosis. At one year, the cumulative incidence is `r N$ri1_mi$text` after myocardial infarction, `r N$ri1_hf$text` after heart failure and `r N$ri1_stroke$text` after stroke, with corresponding five-year estimates of `r N$ri5_mi$text`, `r N$ri5_hf$text` and `r N$ri5_stroke$text` (@fig-readm and @tbl-readm). As expected (H7), cumulative incidence is highest after myocardial infarction and heart failure.
+
+```{r}
+#| label: fig-readm
+#| fig-cap: "**Cumulative incidence of the first admission with a cardiovascular primary diagnosis after discharge, overall (A) and by type of event (B).** Unit: per cent of the patients who survived the first admission. Limit: death is treated as censoring, so the incidence is higher than the incidence with death as a competing event. Source: BPJS Kesehatan, Sample Data, regular sample, 2015-2024."
+#| fig-width: 9
+#| fig-height: 4.6
+f_readm()
+```
+
+```{r}
+#| label: tbl-readm
+#| tbl-cap: "Cumulative incidence of the first readmission at one, three and five years by type of event, per cent of the patients who survived the first admission"
+tab(T_READM)
+```
+
+*Note.* Readmission is a later admission with a primary diagnosis in the cardiovascular groups of the sample (hypertensive, ischaemic, heart failure, cerebrovascular, other heart disease and peripheral vascular). *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+**Patients with more visits in the first year have a higher hazard of readmission, and the direction is the opposite of the one expected (H6).** The hazard ratio of the first readmission after one year is `r N$hrr_47$text` for 4 to 7 visits, `r N$hrr_812$text` for 8 to 12 visits and `r N$hrr_12$text` for more than 12 visits against fewer than four visits (@tbl-cox-readm in the Appendix). Patients with stroke have a lower hazard than patients with myocardial infarction (`r N$hrr_stroke$text`), and patients with heart failure do not differ (`r N$hrr_hf$text`). The claims cannot separate a visit that prevents an admission from a hospital outpatient visit that arranges an admission.
+
+## What the simulation projects (RQ6) {#sec-rq6}
+
+**The simulation starts with `r N$init_adh$text` of the patients in the adherent state, and the adherent state carries a much lower probability of death.** The annual probability of death is `r N$p_death_adh$text` in the adherent state and `r N$p_death_nonadh$text` in the non-adherent state. The annual probability of readmission is `r N$p_readm_adh$text` in the adherent state and `r N$p_readm_nonadh$text` in the non-adherent state (@tbl-params). The probability of staying in the same state from one year to the next is `r N$p_stay_adh$text` for the adherent state and `r N$p_stay_nonadh$text` for the non-adherent state.
+
+```{r}
+#| label: tbl-params
+#| tbl-cap: "Inputs of the microsimulation estimated from the observed person-years"
+tab(T_PARAMS)
+```
+
+*Note.* The adherent state is 8 or more visits in the year. The simulation inputs come from `r N$py_complete$text` person-years, and a year without any visit counts in the non-adherent state. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+**With no change, `r N$sim_base_surv$text` of the simulated patients are alive after ten years, and an increase of 20 percentage points in the adherent state raises the survival to `r N$sim_20_surv$text`.** Over ten years, deaths per `r N$n_sim$text` simulated patients fall from `r N$sim_base_deaths$text` in the base case to `r N$sim_10_deaths$text`, `r N$sim_20_deaths$text` and `r N$sim_50_deaths$text` in the three scenarios, so the deaths averted are `r N$sim_10_av$text`, `r N$sim_20_av$text` and `r N$sim_50_av$text` (@fig-sim and @tbl-sim). Readmissions rise instead, from `r N$sim_base_readm$text` to `r N$sim_20_readm$text` in the scenario of 20 points because more simulated patients are alive and the adherent state has a higher annual probability of readmission.
+
+```{r}
+#| label: fig-sim
+#| fig-cap: "**Simulated survival over ten years by scenario (A) and deaths averted against the base case (B).** Unit: per cent of the simulated patients alive (A); deaths averted per 10,000 simulated patients over ten years with the interval of the runs (B). Limit: the projection applies the observed association of visits with death as if the association were causal. Source: simulation of this study from the observed person-years."
+#| fig-width: 9
+#| fig-height: 4.6
+f_sim()
+```
+
+```{r}
+#| label: tbl-sim
+#| tbl-cap: "Ten-year outcomes of the microsimulation by scenario, per 10,000 simulated patients, mean and 95% interval of 200 runs"
+tab(T_SIM)
+```
+
+*Note.* The cost difference is the added cost against the base case in billion IDR. For each year in the adherent state, the simulation uses the mean claim at the first admission of adherent survivors as a stand-in for the annual cost of outpatient care. *Source:* simulation of this study from the observed person-years.
+
+**The projection depends on the inputs and on the assumption that the association of visits with death is causal.** The annual probability of death in each state comes from person-years classified by the tier of the same year (@sec-rq4), so the simulation reproduces the gradient from the design (H8). The deaths averted therefore reflect the size of the observed association carried forward. The effect of a programme to increase follow-up remains outside the scope of the projection.

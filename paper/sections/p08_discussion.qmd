@@ -1,0 +1,65 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-disc-principal}
+
+**Survival after a first acute cardiovascular admission in JKN is low, and follow-up in claims is thin.** Of the `r N$n_cohort$text` patients, `r N$s1$text` were alive one year after discharge and `r N$s5$text` five years after discharge. Five-year survival was lowest after heart failure (`r N$s5_hf$text`). Two of every three patients had fewer than four visits in the first year (`r N$p_tier1$text`), and `r N$p_yr1_zero$text` had no visit. Patients with four or more visits in the first year had a lower subsequent hazard of death (hazard ratio `r N$hrf_47p$text` for 4 to 7 visits). The association did not rise with the number of visits. At five years, readmission with a cardiovascular diagnosis reached `r N$ri5_mi$text` after myocardial infarction and `r N$ri5_hf$text` after heart failure. Patients with more visits were readmitted more often. Over ten years, the simulation projects `r N$sim_20_av$text` fewer deaths per `r N$n_sim$text` simulated patients when 20 percentage points more patients reach eight or more visits a year. The projection treats the observed association between visits and death as if the association were causal.
+
+## Comparison with other studies {#sec-disc-compare}
+
+**The fall in the number of patients in 2020 and 2021 agrees with the fall in cardiovascular care during the pandemic.** The number of first admissions in the sample fell from `r N$idx_2019$text` in 2019 to `r N$idx_2020$text` in 2020 (`r N$idx_chg$text`) and `r N$idx_2021$text` in 2021. A study of JKN claims from referral facilities found a fall of `r N$nug_fall$text` in the number of patients using cardiovascular services between 2019 and 2020 [@nugraheni2023]. The sample and the study both show declines, but the measures differ because the sample counts only first admissions in a cohort.
+
+**The association of visits with survival is smaller than the associations of adherence in the literature when the tier is fixed, and larger when the tier is the one of the same year.** Good adherence to statins went with a relative risk of death of `r N$chow_stat$text` [@chowdhury2013], and good adherence to any drug therapy went with an odds ratio of death of `r N$simpson_or_all$text` [@simpson2006]. With the tier fixed, the hazard ratios of `r N$hrf_47p$text`, `r N$hrf_812p$text` and `r N$hrf_12p$text` are smaller in size than both estimates. With the tier of the same year, the hazard ratios of `r N$hrt_47p$text`, `r N$hrt_812p$text` and `r N$hrt_12p$text` are larger than both estimates. The same meta-analysis found an odds ratio of `r N$simpson_or$text` for good adherence to a placebo, so healthy behaviour among patients who attend may explain part of the association, rather than the drug [@simpson2006]. A visit in claims is a weaker marker than adherence to a drug, so the comparison gives a direction, not a gap.
+
+**The direction of the association of visits with readmission differs from the direction found for early follow-up after heart failure.** Among Medicare beneficiaries, hospitals with more early outpatient follow-up had lower 30-day readmission [@hernandez2010]. In the JKN cohort, patients with more visits in the first year were readmitted more often. The Medicare study compares hospitals and counts a visit within seven days, whereas the JKN cohort compares patients and counts visits over one year. The measures therefore differ, and the claims give no basis to say follow-up raises readmission.
+
+**Readmission in the cohort cannot be set against the 30-day figures of other health systems.** Among Medicare beneficiaries, `r N$dharm_hf$text` of patients admitted for heart failure and `r N$dharm_mi$text` of patients admitted for acute myocardial infarction were readmitted within 30 days for any cause [@dharmarajan2013]. The cumulative incidence of the JKN cohort is read at one year and counts a cardiovascular diagnosis only; the paper does not estimate a 30-day figure.
+
+**The differences in survival by membership segment fit the reports of differences in services and outcomes by segment for ischaemic heart disease and stroke.** An analysis of inpatient claims from 2017 to 2022 found differences by membership type in treatment, severity, length of stay and claim cost [@darmawan2025]. Compared with members subsidised by the national budget, wage earners in the cohort had a higher adjusted hazard of death, while members subsidised by local budgets had a lower adjusted hazard. The claims cannot establish whether care, death recording or members' health explain the pattern.
+
+## Interpretation by hypothesis {#sec-disc-hypotheses}
+
+@tbl-hyp-results compares each hypothesis with the result. The results support six hypotheses (H2 at three and five years only), leave one unsupported (H6, because the direction was the opposite), and partly support one (H5).
+
+```{r}
+#| label: tbl-hyp-results
+#| tbl-cap: "Hypotheses and the result of the description of the sample"
+tab(data.frame(
+  Hypothesis = c("H1. Deaths are concentrated early", "H2. Survival differs by type of event", "H3. Follow-up is sparse",
+                 "H4. More visits go with lower mortality, and the tier of the same year overstates the association",
+                 "H5. Membership segment and island go with survival", "H6. Visits go with lower readmission",
+                 "H7. Readmission is common and varies by type of event", "H8. The simulation projects fewer deaths with more visits by construction"),
+  Result = c(
+    paste0("Supported: ", N$p_inhosp_deaths$text, " of the deaths were in hospital at the first admission and survival was ", N$s1$text, " at one year"),
+    paste0("Supported at three and five years: survival at five years ", N$s5_mi$text, " after myocardial infarction, ", N$s5_stroke$text, " after stroke, ", N$s5_hf$text, " after heart failure; stroke is lowest at one year"),
+    paste0("Supported: ", N$p_tier1$text, " had fewer than four visits in the first year and ", N$p_yr1_zero$text, " had none"),
+    paste0("Supported: hazard ratio ", N$hrf_47p$text, " for 4 to 7 visits with the tier fixed and ", N$hrt_47p$text, " with the tier of the same year, with no gradient in the first model"),
+    "Partly supported: segments and Sumatera differ from the reference, and the order does not follow the order of subsidy",
+    paste0("Not supported: hazard ratio ", N$hrr_47p$text, " for 4 to 7 visits, so more visits go with more readmission"),
+    paste0("Supported: ", N$ri5_mi$text, " after myocardial infarction, ", N$ri5_hf$text, " after heart failure and ", N$ri5_stroke$text, " after stroke at five years"),
+    paste0("Supported by construction: ", N$sim_20_av$text, " deaths averted per ", N$n_sim$text, " in the scenario of 20 points")),
+  check.names = FALSE))
+```
+
+*Note.* Support means the pattern appears in the sample and does not establish an effect. *Source:* this study.
+
+## Limitations {#sec-disc-limits}
+
+**The visits in claims measure contact, and the tier of the first year does not isolate adherence.** The sample does not record medicines dispensed, and primary-care visits count regardless of diagnosis, so many visits for another illness place a patient in a high tier. Patients who attend are also healthier in ways that claims cannot measure [@simpson2006; @shrank2011].
+
+**The tier of the same year builds the association into the design.** A patient who dies in a year has few visits in that year, and the hazard ratios of the second model and the inputs of the simulation inherit the effect. Fixing the tier at the landmark in the first model avoids the timing problem. The first model still cannot remove confounding by health, because healthier patients visit more and also survive longer.
+
+**The first admission in the sample may not be the first event.** The sample starts in 2015, the cohort has no washout period, and heart failure is often chronic. Patients with an earlier event enter the cohort as new patients, so survival after the first admission covers both recent and longstanding disease.
+
+**The dates of death are approximate, and the loss of patients from the sample is not observed.** The membership file gives the year of death. Survival time is zero days for `r N$n_zero$text` patients, and `r N$n_death_early$text` patients have a death year before the year of the first admission. Patients who left the sample before the data end are censored, and later deaths remain unobserved.
+
+**The analysis is a description of a sample, and several assumptions are not met.** The assumption of proportional hazards fails for type of event and membership segment. The sample is not weighted, and the models ignore household sampling. The estimate of cumulative incidence of readmission treats death as censoring, and patients readmitted in the first year add no time at risk to the model of readmission after one year.
+
+**The simulation applies an association as if the association were causal.** The inputs average nine follow-up years, and the probabilities stay constant over the ten years. The cost of the adherent state is the mean claim of the first admission, not a cost of outpatient care. The simulation carries the observed numbers forward without forecasting a programme.
+
+## Implications for JKN and for monitoring {#sec-disc-implications}
+
+**The linked files of JKN can already report survival and follow-up after a first cardiovascular admission, and the sample shows what such a report would say.** BPJS Kesehatan or the Ministry of Health could monitor the share of patients with no visit in the first year after discharge (`r N$p_yr1_zero$text` in the sample), alongside survival at one year and cumulative readmission. The visit measure counts contacts without establishing treatment.
+
+**A link between the claims and the medicines dispensed would turn the count of visits into a measure of continued treatment.** Comparison with the literature on adherence requires a measure of medicines in place of visits. Linking pharmacy dispensing records to the member number would allow days covered by a medicine to replace the tier of visits.
+
+**A study of a programme that raises follow-up needs a design that can separate cause from association.** The simulation gives no basis for setting a target for deaths averted. Comparing districts or facilities that began a programme at different dates, using the same linked files, would yield an estimate the present association cannot provide.

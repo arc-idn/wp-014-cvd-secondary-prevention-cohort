@@ -1,0 +1,139 @@
+{
+"paper": 14,
+"figures": 9,
+"figure_edits": {},
+"text_edits": [
+[
+"atients with the share of the column in brackets",
+"\n</figcaption>\n<div aria-describedby=\"tbl-c1-cap",
+". Ages under 18 and 18-34 are shown together as under 35, computed from the printed counts. Counts of the membership segment and severity group in the columns of all patients and acute stroke are rounded to the nearest 10, because each characteristic is missing for fewer than 10 patients. Counts under 10 are shown as <10 and values derived from them as n<10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"97 (72%)</td>\n<td style=\"text-align: left;\">13,667 (53%)</td>\n<td style=\"text-align: left;\">4,373 (51%)</td>\n</tr>\n<tr class=\"odd\">\n<td style=\"text-align: left;\">Female</td>\n<td style=\"text-align: left;\">18,399 (44%)</td>\n<td style=\"text-align: left;\">2,046 (28%)</td>\n<td style=\"text-align: left;\">12,126 (47%)</td>\n<td style=\"text-align: left;\">4,227 (49%)</td>\n</tr>\n<tr class=\"even\">\n<td style=\"text-align: left;\"><strong>Age group</strong></td>\n<td style=\"text-align: left;\"></td>\n<td style=\"text-align: left;\"></td>\n<td style=\"text-align: left;\"></td>\n<td style=\"text-align: left;\"></td>\n</tr>\n",
+"<tr class=\"even\">\n<td style=\"text-align: left;\">",
+"",
+512
+],
+[
+"<tr class=\"even\">\n<td style=\"text-align: left;\">",
+"%)</td>\n</tr>\n<tr class=\"odd\">\n<td style=\"text-a",
+"&lt;35</td>\n<td style=\"text-align: left;\">1,296 (3.1%)</td>\n<td style=\"text-align: left;\">162 (2.2%)</td>\n<td style=\"text-align: left;\">618 (2.4%)</td>\n<td style=\"text-align: left;\">516 (6.0",
+512
+],
+[
+"t;\">PBI-APBN</td>\n<td style=\"text-align: left;\">",
+" (15%)</td>\n<td style=\"text-align: left;\">922 (1",
+"6,110",
+128
+],
+[
+";\">922 (13%)</td>\n<td style=\"text-align: left;\">",
+" (15%)</td>\n<td style=\"text-align: left;\">1,211 ",
+"3,980",
+128
+],
+[
+"t;\">PBI-APBD</td>\n<td style=\"text-align: left;\">",
+" (22%)</td>\n<td style=\"text-align: left;\">1,256 ",
+"9,210",
+128
+],
+[
+">1,256 (17%)</td>\n<td style=\"text-align: left;\">",
+" (23%)</td>\n<td style=\"text-align: left;\">2,072 ",
+"5,880",
+128
+],
+[
+" left;\">PBPU</td>\n<td style=\"text-align: left;\">",
+" (8.7%)</td>\n<td style=\"text-align: left;\">604 (",
+"3,620",
+128
+],
+[
+"\">604 (8.3%)</td>\n<td style=\"text-align: left;\">",
+" (9.0%)</td>\n<td style=\"text-align: left;\">683 (",
+"2,330",
+128
+],
+[
+">2,388 (33%)</td>\n<td style=\"text-align: left;\">",
+" (31%)</td>\n<td style=\"text-align: left;\">3,258 ",
+"8,090",
+128
+],
+[
+"n: left;\">BP</td>\n<td style=\"text-align: left;\">",
+" (22%)</td>\n<td style=\"text-align: left;\">2,073 ",
+"8,960",
+128
+],
+[
+" left;\">Mild</td>\n<td style=\"text-align: left;\">",
+" (53%)</td>\n<td style=\"text-align: left;\">3,593 ",
+"22,240",
+128
+],
+[
+">3,593 (50%)</td>\n<td style=\"text-align: left;\">",
+" (55%)</td>\n<td style=\"text-align: left;\">4,555 ",
+"14,090",
+128
+],
+[
+"t;\">Moderate</td>\n<td style=\"text-align: left;\">",
+" (32%)</td>\n<td style=\"text-align: left;\">1,939 ",
+"13,430",
+128
+],
+[
+">1,711 (24%)</td>\n<td style=\"text-align: left;\">",
+" (11%)</td>\n<td style=\"text-align: left;\">1,420 ",
+"2,830",
+128
+],
+[
+"d death by severity group of the first admission",
+"\n</figcaption>\n<div aria-describedby=\"tbl-severi",
+". Patient counts are rounded to the nearest 10, because the severity group is missing for fewer than 10 patients.",
+128
+],
+[
+" left;\">Mild</td>\n<td style=\"text-align: left;\">",
+"</td>\n<td style=\"text-align: left;\">4.1</td>\n<td",
+"22,240",
+128
+],
+[
+"t;\">Moderate</td>\n<td style=\"text-align: left;\">",
+"</td>\n<td style=\"text-align: left;\">5.3</td>\n<td",
+"13,430",
+128
+],
+[
+"p year, the model uses 87,873 person-years from ",
+" with 7,591 deaths. <em>Source:</em> BPJS Keseha",
+"the patients alive at one year with complete covariates,",
+128
+],
+[
+",967 patients who survived the first admission, ",
+" had a readmission with a cardiovascular primary",
+"31.9%",
+128
+],
+[
+"awa, fewer than four visits. The model includes ",
+". The hazard ratio for age is per year of age. <",
+"the patients alive at one year with complete covariates (all but fewer than 10 of the 24,781)",
+128
+],
+[
+"death, excluding the island. The model includes ",
+". Patients readmitted in the first year add no f",
+"the patients alive at one year with complete covariates (all but fewer than 10 of the 24,781)",
+128
+]
+]
+}

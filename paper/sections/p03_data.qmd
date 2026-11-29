@@ -1,0 +1,70 @@
+# Data {#sec-data}
+
+## Sources {#sec-sources}
+
+The analysis uses three files covering 2015 to 2024 from the regular sample of the BPJS Kesehatan Sample Data, a 1% household sample of members (@tbl-sources). Hospital claims identify the first admission and later admissions, the membership file records death and the last year of enrolment, and primary-care claims record visits. The regular sample draws whole households from all JKN members, and a member number links each patient across the three files. The analysis copied rows for cohort patients once from the three files into five extracts, and all results come from the five extracts. The extracts contain one row for each patient or visit, and the paper shows only counts and shares.
+
+```{r}
+#| label: tbl-sources
+#| tbl-cap: "Data sources and what each contributes"
+tab(data.frame(
+  Source = c("Hospital (FKRTL) claims, regular sample", "Membership (MEMBER) file, regular sample", "Primary-care (FKTP) claims, regular sample"),
+  `Content in the extracts` = c(
+    paste0(N$n_cohort$text, " first admissions (one for each patient), ", N$n_readm_rows$text, " later admissions of ", N$n_readm_pat$text, " patients and ", N$n_op_rows$text, " later hospital outpatient visits of ", N$n_op_pat$text, " patients"),
+    paste0(N$n_member_rows$text, " rows, one for each patient: status, year of death, last year enrolled"),
+    paste0(N$n_fktp_rows$text, " visits of ", N$n_fktp_pat$text, " patients after the first admission")),
+  `How it is used` = c("Definition of the cohort, severity, length of stay, claim amount, death in hospital, readmission, hospital outpatient visits",
+                       "Death outside hospital, censoring, enrolment",
+                       "Primary-care visits that make up the tier of visits"),
+  check.names = FALSE))
+```
+
+*Note.* The 1% share is that of the sample design of BPJS Kesehatan, and the figures in this paper are counts of the sample and are not weighted. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+## Cohort definition {#sec-cohort-def}
+
+A patient enters the cohort on discharge from the first acute cardiovascular inpatient admission recorded in the hospital claims. An admission qualifies if the primary diagnosis is acute myocardial infarction (ICD-10 I21 or I22), acute stroke (I60 to I64) or heart failure (I50). The cohort contains `r N$n_cohort$text` patients, each counted once by type of first qualifying admission. The sample starts in 2015, so no earlier period could be used to rule out a previous event. An admission recorded in 2015 or 2016 can therefore be a later admission for a patient with an earlier event. Heart failure is often chronic, and the paper counts an admission with heart failure as the primary diagnosis as an acute event in the same cohort.
+
+## Definitions and measures {#sec-measures}
+
+@tbl-measures defines each measure. The first-year tier of visits measures follow-up in claims but cannot measure adherence to medicines because the sample holds no record of medicine dispensed (@sec-intro-care).
+
+```{r}
+#| label: tbl-measures
+#| tbl-cap: "Definitions of the measures"
+tab(data.frame(
+  Measure = c("Type of event", "Time zero", "Death", "Follow-up end", "Visits in a follow-up year", "Tier of visits", "Landmark cohort", "First readmission",
+              "Severity of the first admission", "Membership segment", "Island"),
+  Definition = c(
+    "Acute myocardial infarction (I21, I22), acute stroke (I60 to I64) or heart failure (I50), as the primary diagnosis of the first inpatient admission",
+    "Discharge date of the first admission; a follow-up year is 365.25 days from time zero",
+    "Death in hospital at the first admission or at the first readmission (discharge status of death), or death recorded in the membership file, dated 1 July of the death year because the file gives the year only",
+    "Death; otherwise the last day of the last year of enrolment for members who left the sample, otherwise 31 December 2024; the date of the last recorded visit is used when the visit is later",
+    "Count of all primary-care visits, whatever the diagnosis, and of hospital outpatient visits with a cardiovascular primary diagnosis, in the follow-up year after the date of discharge",
+    "Fewer than 4 visits, 4 to 7, 8 to 12 and more than 12 in the year; the cut points follow the observed mean of about 7.5 visits a year",
+    "Patients alive at one year after discharge, with the tier of the first follow-up year; time starts again at one year",
+    "First admission with a cardiovascular primary diagnosis after the discharge of the first admission",
+    "Severity group of the casemix classification of the hospital payment (INA-CBG): mild, moderate or severe",
+    "Membership segment of JKN in the claim: subsidised by the national budget (PBI-APBN), subsidised by the local budget (PBI-APBD), self-paying (PBPU), wage earners (PPU) or other non-workers (BP)",
+    "Island group of the province of the facility: Jawa, Sumatera, Kalimantan, Sulawesi, Bali-NT or Mal-Papua"),
+  Field = c("FKL17A", "FKL04", "FKL14; PSTV16 to PSTV18", "PSTV16, PSTV17", "FKL03; FKP03", "Count of visits", "Survival of one year", "FKL03, FKL17A", "FKL23", "FKL12", "FKL05"),
+  check.names = FALSE))
+```
+
+*Note.* The INA-CBG casemix system groups hospital stays for payment. Segment labels follow the sample, and PBI means contribution assisted by the government. *Source:* this study.
+
+## What the data checks found {#sec-data-checks}
+
+The membership file includes all cohort patients, and `r N$n_follow$text` of the `r N$n_cohort$text` patients (`r N$p_follow$text`) have at least one later visit or admission. Patient numbers rise from `r N$idx_2015$text` discharges in 2015 to `r N$idx_2024$text` in 2024, with a low of `r N$idx_2021$text` in 2021. Median follow-up falls from `r N$fu_2015$text` years for 2015 discharges to `r N$fu_2024$text` years for 2024 discharges (@tbl-year). By design, patients discharged later have short follow-up because the data end on 31 December 2024.
+
+```{r}
+#| label: tbl-year
+#| tbl-cap: "Patients by year of the first discharge, deaths recorded and median follow-up"
+tab(T_YEAR)
+```
+
+*Note.* Follow-up runs from discharge to death or the end of follow-up, so median follow-up is short for later years because follow-up ends on 31 December 2024. *Source:* BPJS Kesehatan, Sample Data, regular sample, 2015-2024.
+
+Death dates have some error. The membership file gives the year of death, not the day, so the paper dates each death outside hospital on 1 July of the death year. As a result, `r N$n_zero$text` patients (`r N$p_zero$text`) have a survival time of zero days. Among patients with zero days of survival, `r N$n_inhosp$text` died in hospital at the first admission. For a further `r N$n_zero_death$text` patients, the mid-year date of the death year falls on or before discharge. A further `r N$n_zero_cens$text` are censored on or before discharge. For `r N$n_zero_inact$text` of the censored patients, the last year of enrolment ends on or before discharge and accounts for censoring. Among patients with a death in the membership file, `r N$n_death_early$text` have a death year earlier than the year of the first admission claim, so the two files disagree on the chronology. The paper retains patients with discrepant dates and counts death at time zero. Of patients recorded as dead in hospital at the first admission, `r N$n_dead_readm$text` have a later admission in the hospital claims, and the paper counts the death and excludes the later admission.
+
+In 2015 and 2016, the character field for the primary diagnosis is empty in the hospital claims, so the analysis reads the code from the numeric field label. The severity group is missing for `r N$n_sev_na$text` patients and the membership segment for `r N$n_seg_na$text` patients. The hospital claim amount, length of stay and age are complete. Results by severity group follow the direction expected for a casemix classification. Mean length of stay is `r N$los_mild$text` days for mild and `r N$los_sev$text` days for severe admissions, while the share dying in hospital is `r N$ih_mild$text` for mild and `r N$ih_sev$text` for severe admissions (@sec-rq1).

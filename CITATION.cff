@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Survival After a First Acute Cardiovascular Admission, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/14/"
+repository-code: "https://github.com/arc-idn/wp-014-cvd-secondary-prevention-cohort"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "Cardiovascular disease is the leading cause of death worldwide, and ischaemic heart disease and stroke account for most of the burden (Roth et al., 2020). Secondary prevention after a first acute admission depends on follow-up after discharge. Little is known from JKN claims about how long patients survive after a first acute cardiovascular admission, how often patients are seen again, or whether visits in the first year go with later survival. The study asked six research questions and used claims from the national insurance scheme Jaminan Kesehatan Nasional (JKN) to follow patients after a first acute cardiovascular admission."
+keywords:
+  - "JKN Services"
+  - "secondary prevention"
+  - "survival analysis"
+  - "adherence"
+  - "readmission"
+  - "primary care linkage"
+preferred-citation:
+  type: report
+  title: "Survival After a First Acute Cardiovascular Admission, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "14"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/14/"
+  license: CC-BY-4.0

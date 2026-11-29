@@ -1,0 +1,13 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1. Who are the patients, and how severe is the first admission?** Among the `r N$n_cohort$text` patients, `r N$p_stroke$text` were admitted with a stroke, `r N$p_hf$text` with heart failure and `r N$p_mi$text` with myocardial infarction. Median age was `r N$age_med$text` years, `r N$p_male$text` of patients were men, and `r N$sev_all$text` of admissions were in the severe group.
+
+**RQ2. How long do the patients survive?** Survival is `r N$s1$text` at one year and `r N$s5$text` at five years. Of the deaths, `r N$p_inhosp_deaths$text` occurred in hospital at the first admission. Five-year survival is lowest after heart failure (`r N$s5_hf$text`) and highest after myocardial infarction (`r N$s5_mi$text`). After one year, the hazard of death is higher at older ages, with heart failure, in the severe group and in the segment of wage earners.
+
+**RQ3. How often are the patients seen again?** In the first year, `r N$p_tier1$text` of the patients had fewer than four visits and `r N$p_yr1_zero$text` had none. Primary care accounts for `r N$p_fktp_visits$text` of visits, and patients change tier from year to year.
+
+**RQ4. Does the number of visits in the first year go with later survival?** Yes, as an association. Among patients alive at one year, the hazard ratios of death are `r N$hrf_47p$text`, `r N$hrf_812p$text` and `r N$hrf_12p$text` for 4 to 7, 8 to 12 and more than 12 visits, respectively. Hazard ratios with the tier of the same year are `r N$hrt_47p$text`, `r N$hrt_812p$text` and `r N$hrt_12p$text`. The second model's hazard ratios partly reflect the design, and the claims cannot separate visits from patient health.
+
+**RQ5. How soon and how often do the patients return to hospital?** At five years, the cumulative incidence of a readmission with a cardiovascular diagnosis is `r N$ri5_mi$text` for myocardial infarction, `r N$ri5_hf$text` for heart failure and `r N$ri5_stroke$text` for stroke. Patients with more visits in the first year were readmitted more often.
+
+**RQ6. What would a ten-year simulation project?** The simulation projects `r N$sim_base_surv$text` of the patients alive after ten years in the base case and `r N$sim_20_surv$text` when 20 percentage points more patients reach the adherent state, with `r N$sim_20_av$text` deaths averted per `r N$n_sim$text` simulated patients. The projection carries the observed association forward as if the association were causal and does not estimate a programme's effect.
